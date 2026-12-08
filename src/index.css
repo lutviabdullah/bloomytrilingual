@@ -1,0 +1,459 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html[lang='ko'] body {
+  word-break: keep-all;
+}
+
+.studio-canvas {
+  background-color: #FFF9F2;
+  background-image: radial-gradient(rgba(255, 143, 171, 0.22) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+.dark .studio-canvas {
+  background-color: #181221;
+  background-image: radial-gradient(rgba(167, 139, 250, 0.18) 1.5px, transparent 1.5px);
+}
+
+.phone-scroll::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+.phone-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+#screenViewport {
+  scroll-behavior: smooth;
+}
+
+.bloom-card {
+  box-shadow: 0 8px 24px -12px rgba(74, 53, 72, 0.14);
+}
+
+.dark .bloom-card {
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.45);
+}
+
+.bloom-card-interactive {
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bloom-card-interactive:hover {
+  transform: translateY(-1px);
+}
+
+.squish-btn {
+  transition:
+    transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  user-select: none;
+}
+
+.squish-btn:active {
+  transform: translateY(2px) scale(0.97);
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+.animate-float {
+  animation: gentleFloat 3.4s ease-in-out infinite;
+}
+
+@keyframes patBounce {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  30% {
+    transform: scale(1.14, 0.88) rotate(-4deg);
+  }
+  60% {
+    transform: scale(0.94, 1.08) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-pat {
+  animation: patBounce 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes screenPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.screen-enter {
+  animation: screenPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.backdrop-enter {
+  animation: backdropFade 0.2s ease-out forwards;
+}
+
+@keyframes sheetRise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sheet-enter {
+  animation: sheetRise 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-38px) scale(1.25);
+  }
+}
+
+.float-heart {
+  position: absolute;
+  pointer-events: none;
+  animation: floatUpFade 0.9s ease-out forwards;
+}
+
+.breath-flower {
+  transition: transform 3.8s ease-in-out;
+}
+
+.breath-flower.inhale {
+  transform: scale(1.34) rotate(18deg);
+}
+
+.breath-flower.hold {
+  transform: scale(1.34) rotate(18deg);
+}
+
+.breath-flower.exhale {
+  transform: scale(0.84) rotate(-8deg);
+}
+
+.breath-flower.idle {
+  transform: scale(1) rotate(0deg);
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-20px) translateX(0px) rotate(0deg) scale(0.8);
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(620px) translateX(var(--drift, 40px)) rotate(var(--spin, 260deg)) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.confetti-petal {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  z-index: 60;
+  animation: petalFall var(--dur, 2.6s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.ticket-notch-left,
+.ticket-notch-right {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ticket-notch-left {
+  left: -9px;
+}
+
+.ticket-notch-right {
+  right: -9px;
+}
+
+/* Fullscreen mobile mode overrides */
+body.app-fullscreen #desktopShellHeader {
+  display: none !important;
+}
+
+body.app-fullscreen #mainStage {
+  padding: 0 !important;
+  height: 100dvh;
+}
+
+body.app-fullscreen #phoneBezel {
+  max-width: 100% !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+body.app-fullscreen #phoneBezel .hw-btn {
+  display: none !important;
+}
+
+body.app-fullscreen #phoneScreen {
+  border-radius: 0 !important;
+}
+
+body.app-fullscreen #exitFullscreenBtn {
+  display: flex !important;
+}
+
+@media (max-width: 639px) {
+  #desktopShellHeader {
+    display: none !important;
+  }
+
+  #mainStage {
+    padding: 0 !important;
+    height: 100dvh;
+  }
+
+  #phoneBezel {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  #phoneBezel .hw-btn {
+    display: none !important;
+  }
+
+  #phoneScreen {
+    border-radius: 0 !important;
+  }
+}
+
+/* Semantic <progress> quota bar */
+.bloom-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  width: 100%;
+  height: 8px;
+  --progress-bar-radius: 9999px;
+  --progress-bar-track: #FFE4EC;
+  --progress-bar-fill: #FF8FAB;
+  border-radius: var(--progress-bar-radius);
+  background: var(--progress-bar-track);
+  box-shadow: inset 0 1px 2px rgb(74 53 72 / 0.08);
+}
+
+.dark .bloom-progress {
+  --progress-bar-track: #231C2E;
+}
+
+.bloom-progress--matcha {
+  --progress-bar-track: #E0F5E6;
+  --progress-bar-fill: #6EC48A;
+}
+
+.bloom-progress--lavender {
+  --progress-bar-track: #EFE8FD;
+  --progress-bar-fill: #A78BFA;
+}
+
+.bloom-progress--amber {
+  --progress-bar-track: #FFF9D9;
+  --progress-bar-fill: #F59E0B;
+}
+
+.bloom-progress--rose {
+  --progress-bar-track: #FFE4EC;
+  --progress-bar-fill: #E11D48;
+}
+
+.dark .bloom-progress--matcha,
+.dark .bloom-progress--lavender,
+.dark .bloom-progress--amber,
+.dark .bloom-progress--rose {
+  --progress-bar-track: #231C2E;
+}
+
+.bloom-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.bloom-progress::-webkit-progress-value {
+  background: var(--progress-bar-fill);
+  border-radius: var(--progress-bar-radius);
+  transition: inline-size 0.3s ease;
+}
+
+.bloom-progress::-moz-progress-bar {
+  background: var(--progress-bar-fill);
+  border-radius: var(--progress-bar-radius);
+  transition: inline-size 0.3s ease;
+}
+
+/* Semantic <input type="checkbox" switch> */
+input[type='checkbox'][switch].bloom-switch {
+  accent-color: #FF8FAB;
+  font-size: 1.25rem;
+  margin: 0;
+  top: 0;
+  cursor: pointer;
+}
+
+.dark input[type='checkbox'][switch].bloom-switch {
+  accent-color: #A78BFA;
+}
+
+input[type='checkbox'][switch].bloom-switch:focus-visible {
+  outline: 3px solid #8B68F0;
+  outline-offset: 4px;
+}
+
+/* Polyfilled pill switch styling (matches input-switch-polyfill when CSS asset is bundled via Vite) */
+input[type='checkbox'][switch].bloom-switch.switch {
+  --switch-accent: #FF8FAB;
+  --switch-background: #D8CAD6;
+  --switch-thumb: #FFFFFF;
+  appearance: none;
+  height: 1.05em;
+  width: 2.05em;
+  border-radius: 9999px;
+  box-shadow: inset -1em 0px 0px 0px var(--switch-background);
+  background-color: var(--switch-thumb);
+  border: 1.5px solid var(--switch-background);
+  position: relative;
+  top: 0;
+  touch-action: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.dark input[type='checkbox'][switch].bloom-switch.switch {
+  --switch-accent: #A78BFA;
+  --switch-background: #4A3C60;
+}
+
+input[type='checkbox'][switch].bloom-switch.switch:checked {
+  box-shadow: inset 1em 0px 0px 0px var(--switch-accent);
+  border-color: var(--switch-accent);
+}
+
+input[type='checkbox'][switch].bloom-switch.switch[disabled] {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  input[type='checkbox'][switch].bloom-switch.switch {
+    forced-color-adjust: none;
+    --switch-accent: Canvas;
+    --switch-background: Canvas;
+    --switch-thumb: ButtonText;
+    border-color: ButtonText;
+  }
+}
+
+/* Accessible single-row tablist with non-color underline indicator */
+.bloom-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 0.35rem;
+  scroll-snap-type: inline proximity;
+}
+
+.bloom-tab {
+  position: relative;
+  flex: 1 0 auto;
+  scroll-snap-align: start;
+}
+
+.bloom-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 18% 2px;
+  border-block-end: 3px solid currentColor;
+  border-radius: 9999px;
+}
+
+/* SOS pulse ring */
+@keyframes sosPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(244, 63, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0);
+  }
+}
+
+.sos-pulse {
+  animation: sosPulseRing 1.9s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sos-pulse,
+  .animate-float,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
