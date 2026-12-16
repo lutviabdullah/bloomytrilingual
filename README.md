@@ -1,60 +1,51 @@
-# Bloomy — Kesehatan Jiwa, Gizi Kemenkes RI & Keluarga Indonesia (Tri Bahasa ID / EN / KO)
+<div align="center">
 
-Aplikasi web mobile-first berbasis **Vite + React + Tailwind CSS** yang memadukan pendampingan kesehatan jiwa, kurikulum kesehatan terbaru **Kementerian Kesehatan RI**, edukasi **Behavioral Intelligence (Kecerdasan Perilaku)**, dukungan darurat **SOS**, laporan mingguan **Monitoring Orang Tua**, integrasi **Paket Langganan & Kuota Penggunaan**, serta dukungan penuh **Tri Bahasa (Indonesia / English / 한국어)**.
+  <h1>🌱🌸 Bloomy Trilingual</h1>
+  <p><em>A cute, gamified trilingual mental wellness, habit-quest, and family care companion built with React, Vite & Tailwind CSS.</em></p>
 
----
+  <p>
+    <img src="https://img.shields.io/badge/React-18+-2E6F5E?style=for-the-badge&logo=react&logoColor=FAF9F6" alt="React" />
+    <img src="https://img.shields.io/badge/Vite-Bundler-D97742?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-Styling-182622?style=for-the-badge&logo=tailwindcss&logoColor=FAF9F6" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/i18n-Trilingual_+_IME-2E6F5E?style=for-the-badge&logo=googletranslate&logoColor=white" alt="Trilingual i18n" />
+    <img src="https://img.shields.io/badge/Deploy-Vercel-182622?style=for-the-badge&logo=vercel&logoColor=FAF9F6" alt="Vercel Ready" />
+  </p>
 
-## Fitur Utama
+  <p>
+    <a href="#-interactive-feature-garden">Explore Features</a> •
+    <a href="#-architecture--user-flow">System Flow</a> •
+    <a href="#-project-anatomy">Project Structure</a> •
+    <a href="#-quickstart">Run Locally</a>
+  </p>
 
-- **Tri Bahasa Instan (`ID` · `EN` · `KO`)**: Pengalihan bahasa seketika untuk Bahasa Indonesia, English, dan 한국어 (Korean) melalui header desktop, status bar ponsel, halaman penyambutan, dan pengaturan profil — lengkap dengan sinkronisasi `<html lang>`, tipografi `Noto Sans KR`, serta input IME aman (`isComposing`).
-- **Penyambutan 3 Langkah**: Personalisasi nama panggilan, suasana hati awal, fokus kesehatan Kemenkes RI, dan gaya konsultasi pilihan.
-- **Beranda (Taman Sehat Bloomy)**: Maskot Bloomy interaktif, pelacak suasana hati harian (`Mekar/Bloom/활짝`, `Cerah/Sunny/맑음`, `Berawan/Cloudy/흐림`, `Sendu/Rainy/우울`, `Lelah/Tired/피곤`), Quest Harian **GERMAS & Isi Piringku** dengan tanaman tumbuh 4 tahap, pelacak hidrasi 8 gelas, Gaya Hidup Hijau (CO₂), kartu progres **Kurikulum Kemenkes & Behavioral Intelligence**, dan latihan napas 4-7-8 / Box / 60 detik.
-- **Tenaga Ahli Domestik Indonesia (5 Profesi Ber-STR Aktif)**:
-  1. **Psikolog Klinis** — `Rania Pratiwi, M.Psi., Psikolog` (SIPP HIMPSI · Jakarta)
-  2. **Psikiater** — `dr. Dimas Mahendra, Sp.KJ` (PDSKJI · Bandung)
-  3. **Dokter Umum** — `dr. Nadya Kusuma` (Dokter Umum ILP · IDI · Surabaya)
-  4. **Ahli Gizi / Dietisien** — `Ayu Wulandari, S.Gz., Dietisien (RD)` (PERSAGI · Yogyakarta)
-  5. **Dokter Gizi Klinik** — `dr. Reza Pratama, Sp.GK` (PDGKI · Jakarta)
-- **Jadwal Konsultasi (WIB & Rupiah)**: Pemesanan jadwal berbasis slot WIB, format Video/Audio/Chat, kartu tiket berlekuk, dan sinkronisasi langsung dengan kuota sesi mingguan.
-- **Refleksi & Edukasi (Kurikulum Kemenkes RI & Behavioral Intelligence)**:
-  - **Jurnal & Mood**: Grafik Mood Bloom 7 hari interaktif dan catatan refleksi harian.
-  - **Kurikulum & BI**: 3 modul **Kemenkes RI** (*P3LP & Healing119.id*, *Isi Piringku & Batas G4-G1-L5*, *GERMAS, Tidur & Cek Kesehatan Gratis*) dan 3 modul **Behavioral Intelligence** (*Lingkar Kebiasaan*, *Jeda 6 Detik & Teknik STOP*, *Micro-Habits & Habit Stacking Keluarga*) lengkap dengan kuis pemahaman dan tombol 1-klik **Jadikan Quest Harian**.
-- **SOS Darurat 24/7 & Hotline Indonesia**: Hitung mundur aman 3 detik, notifikasi ke Wali Utama (`Ibu Sari`), Wali Kedua (`Pak Budi`, di paket *Keluarga Peduli*), eskalasi Psikolog on-call, serta akses gratis hotline resmi **Healing119.id (119 ext. 8)**, **112**, **SAPA 129**, dan **PSC 119**.
-- **Keluarga (Monitoring Orang Tua & Kuota Langganan)**:
-  - **Laporan Mingguan**: Indeks Kesejahteraan (0–100), grafik SVG mood + penanda kejadian SOS, progres modul Kurikulum Kemenkes & BI, kontrol privasi teks jurnal, kirim Catatan Semangat ke Beranda anak, dan ekspor ringkasan `.txt` / salin ke WhatsApp dalam ID/EN/KO.
-  - **Paket & Kuota**: `Tunas Gratis (Rp0)`, `Bloomy Plus (Rp79.000/bln)`, dan `Keluarga Peduli (Rp149.000/bln)` dengan meteran kuota mingguan real-time.
+</div>
 
 ---
 
-## Menjalankan Secara Lokal
+### 🪴 Why Bloomy?
 
-```bash
-npm install
-npm run dev
-```
-
-Perintah lainnya:
-- `npm run lint` — Menjalankan pemeriksaan Oxlint (`0` error & warning)
-- `npm run build` — Membangun bundle produksi ke folder `dist/`
-- `npm run preview` — Pratinjau hasil build produksi
+Most wellness apps feel clinical, rigid, or locked into a single language. **Bloomy Trilingual** blends **behavioral habit loops**, **botanical visual feedback** (`BloomyMascot`, `PottedPlant`, `PetalConfetti`), **guided grounding tools**, and **therapist & family care workflows** into a responsive mobile-first experience—complete with real-time trilingual switching and Input Method Editor (`IME`) support.
 
 ---
 
-## Cara Push ke GitHub & Deploy ke Vercel via VS Code
+### 🧭 Architecture & User Flow
 
-1. Ekstrak `bloomy-app.zip` dan buka folder `bloomy-app/` di **VS Code** (`File → Open Folder`).
-2. Jalankan terminal terintegrasi VS Code (`Ctrl + ~`), lalu verifikasi dependensi & build:
-   ```bash
-   npm install
-   npm run build
-   ```
-3. Inisialisasi Git & push ke GitHub (bisa via panel **Source Control** di VS Code atau terminal):
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: rilis Bloomy Tri Bahasa ID/EN/KO (Kemenkes RI, 5 profesi, BI, SOS, Monitoring & Langganan)"
-   git branch -M main
-   git remote add origin https://github.com/<username>/<nama-repo>.git
-   git push -u origin main
-   ```
-4. Buka [vercel.com](https://vercel.com), klik **Add New → Project**, pilih repositori GitHub Anda. Vercel akan otomatis mendeteksi **Vite** (`vercel.json` sudah disertakan), lalu klik **Deploy**.
+```mermaid
+flowchart TD
+    A["🌼 OnboardingScreen<br/>(Language & Initial Setup)"] --> B["🏡 HomeScreen<br/>(Daily Quests, PottedPlant & MoodFace)"]
+    B --> C["📓 JournalScreen<br/>(Reflections & Weekly Report)"]
+    B --> D["🩺 TherapistsScreen & BookingScreen<br/>(LiveChat, WaitingRoom & Ticket)"]
+    B --> E["👨‍👩‍👧 FamilyScreen<br/>(Shared Care & Curriculum Modules)"]
+    B -.-> F["🆘 Quick Wellness Modals<br/>(BreathingModal, SosModal & EcoHabits)"]
+    G["🌐 i18n Engine<br/>(translations.js + contentData.js + ime.js)"] --> B
+    G --> C
+    G --> D
+    G --> E
+
+    style A fill:#FAF9F6,stroke:#2E6F5E,color:#182622
+    style B fill:#2E6F5E,stroke:#182622,color:#FAF9F6
+    style C fill:#FAF9F6,stroke:#2E6F5E,color:#182622
+    style D fill:#FAF9F6,stroke:#2E6F5E,color:#182622
+    style E fill:#FAF9F6,stroke:#2E6F5E,color:#182622
+    style F fill:#D97742,stroke:#182622,color:#FAF9F6
+    style G fill:#182622,stroke:#2E6F5E,color:#FAF9F6
