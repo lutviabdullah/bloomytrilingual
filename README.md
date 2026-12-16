@@ -1,6 +1,6 @@
 <div align="center">
 
-  <h1>🌱🌸 Bloomy Trilingual</h1>
+  <h1>🌱🌸 Bloomy - Behavioral Intelligence Apps</h1>
   <p><strong>A Gamified Trilingual Mental Wellness, Behavioral Habit-Quest & Family Care Companion</strong></p>
   <p><em>Blending behavioral science, living botanical micro-interactions, guided grounding tools, and seamless trilingual accessibility in React, Vite & Tailwind CSS.</em></p>
 
